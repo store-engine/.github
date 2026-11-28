@@ -82,11 +82,11 @@ The platform simulates a complete online store with authentication, product mana
 
 | Repository | Purpose | Tech Stack |
 |-----------|---------|-----------|
-| **[OnlineStore.AuthService](./OnlineStore.AuthService)** | User authentication & authorization | .NET 8, PostgreSQL, JWT |
-| **[OnlineStore.ProductService](./OnlineStore.ProductService)** | Product catalog management | .NET 8, PostgreSQL, gRPC |
-| **[OnlineStore.OrderService](./OnlineStore.OrderService)** | Order processing & management | .NET 8, PostgreSQL, Kafka |
-| **[OnlineStore.ManagerService](./OnlineStore.ManagerService)** | Admin/Management operations | .NET 8, PostgreSQL |
-| **[OnlineStore.Gateway](./OnlineStore.Gateway)** | API Gateway & routing | .NET 8, Kong |
+| **[OnlineStore.AuthService](./OnlineStore.AuthService)** | User authentication & authorization | .NET 8, PostgreSQL, GraphQL, JWT |
+| **[OnlineStore.ProductService](./OnlineStore.ProductService)** | Product catalog management | .NET 8, PostgreSQL, GraphQL, gRPC |
+| **[OnlineStore.OrderService](./OnlineStore.OrderService)** | Order processing & management | .NET 8, PostgreSQL, GraphQL, Kafka |
+| **[OnlineStore.ManagerService](./OnlineStore.ManagerService)** | Admin/Management operations | .NET 8, PostgreSQL, GraphQL |
+| **[OnlineStore.Gateway](./OnlineStore.Gateway)** | GraphQL Gateway & schema stitching | .NET 8, HotChocolate, Schema Stitching |
 
 ### Infrastructure & DevOps
 
