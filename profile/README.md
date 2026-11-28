@@ -36,43 +36,64 @@ The platform simulates a complete online store with authentication, product mana
 ## 🏗️ Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                     Online Store UI (React)                 │
-└──────────────────────────┬──────────────────────────────────┘
-                           │ GraphQL
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│          GraphQL Gateway (HotChocolate Stitching)           │
-└────┬──────────────┬──────────────┬──────────────┬───────────┘
-     │              │              │              │
-     ▼              ▼              ▼              ▼
-  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────────┐
-  │  Auth    │ │ Product  │ │  Order   │ │  Manager     │
-  │GraphQL   │ │GraphQL   │ │GraphQL   │ │  GraphQL     │
-  │ Service  │ │ Service  │ │ Service  │ │  Service     │
-  └──────┬───┘ └──────┬───┘ └──────┬───┘ └──────────────┘
-         │            │            │
-         └────────────┼────────────┘
-                      │
-              ┌───────▼────────┐
-              │ Kafka (Events) │
-              └────┬───────────┘
-                   │
-        ┌──────────┴──────────┐
-        ▼                     ▼
-    ┌────────────┐      ┌──────────────┐
-    │PostgreSQL  │      │   Redis      │
-    │(Databases) │      │  (Cache)     │
-    └────────────┘      └──────────────┘
+┌──────────────────────────────────────────────────┐
+│          Online Store UI (React)                 │
+└────────────────────┬─────────────────────────────┘
+                     │ GraphQL
+                     ▼
+┌──────────────────────────────────────────────────┐
+│    GraphQL Gateway (HotChocolate Stitching)      │
+└──────┬──────────────┬──────────────┬─────────────┘
+       │              │              │
+       │       ┌──────┴──────┐       │
+       ▼       ▼             ▼       ▼
+   ┌────────┐┌────────┐┌────────┐┌────────┐
+   │ Auth   ││Product ││ Order  ││Manager │
+   │Service ││Service ││Service ││Service │
+   └────────┘└────────┘└────────┘└────────┘
+       │       │        │        │
+       │   ┌───┘        │        │
+       │   │            │        │
+       │   ▼            │        │
+       │  ┌──────────────┐       │
+       │  │    Redis     │       │
+       │  │ (Product     │       │
+       │  │  Image Cache)│       │
+       │  └──────────────┘       │
+       │                         │
+       └──────────┬──────────────┘
+                  │
+                  ▼
+     ┌────────────────────────────────┐
+     │     PostgreSQL (All Services)  │
+     │  - Auth Database               │
+     │  - Product Database            │
+     │  - Order Database              │
+     │  - Manager Database            │
+     └────────────────────────────────┘
+     (Persistence layer)
+
+
+       ┌────────────────────────────────┐
+       │    Kafka (Event Streaming)     │
+       │  - Publishers:                 │
+       │    • Auth Service              │
+       │    • Order Service             │
+       │    • Manager Service           │
+       │  - Subscribers:                │
+       │    • All Services              │
+       └────────────────────────────────┘
+       (Independent message broker)
+         ▲        │
+         └────────┘
+       (Event-driven communication)
 ```
 
-**Key Components:**
-- **Services**: Independent .NET microservices with dedicated databases (Database Per Service pattern)
-- **API Gateway**: Routes and load-balances traffic to backend services
-- **Message Queue**: Kafka handles asynchronous events and service-to-service communication
-- **Data Storage**: PostgreSQL for persistence, Redis for caching
-- **Orchestration**: Kubernetes with Helm charts for production deployment
-- **Infrastructure**: Terraform for Azure cloud resource provisioning
+**Dependency Summary:**
+- 🔵 **All Services** → PostgreSQL (data persistence, each service has own database)
+- 📨 **Auth, Order, Manager** → Kafka (publish events)
+- 📨 **All Services** ← Kafka (subscribe to events)
+- 🔴 **Product Service Only** → Redis (cache product images)
 
 ---
 
@@ -82,10 +103,10 @@ The platform simulates a complete online store with authentication, product mana
 
 | Repository | Purpose | Tech Stack |
 |-----------|---------|-----------|
-| **[OnlineStore.AuthService](./OnlineStore.AuthService)** | User authentication & authorization | .NET 8, PostgreSQL, GraphQL, JWT |
-| **[OnlineStore.ProductService](./OnlineStore.ProductService)** | Product catalog management | .NET 8, PostgreSQL, GraphQL, gRPC |
+| **[OnlineStore.AuthService](./OnlineStore.AuthService)** | User authentication & authorization | .NET 8, PostgreSQL, GraphQL, JWT, Kafka |
+| **[OnlineStore.ProductService](./OnlineStore.ProductService)** | Product catalog management | .NET 8, PostgreSQL, GraphQL, gRPC, Redis |
 | **[OnlineStore.OrderService](./OnlineStore.OrderService)** | Order processing & management | .NET 8, PostgreSQL, GraphQL, Kafka |
-| **[OnlineStore.ManagerService](./OnlineStore.ManagerService)** | Admin/Management operations | .NET 8, PostgreSQL, GraphQL |
+| **[OnlineStore.ManagerService](./OnlineStore.ManagerService)** | Admin/Management operations | .NET 8, PostgreSQL, GraphQL, Kafka |
 | **[OnlineStore.Gateway](./OnlineStore.Gateway)** | GraphQL Gateway & schema stitching | .NET 8, HotChocolate, Schema Stitching |
 
 ### Infrastructure & DevOps
@@ -275,6 +296,7 @@ Handles user authentication, JWT token generation, and authorization.
 - JWT token generation and validation
 - Role-based access control (RBAC)
 - Password hashing and security
+- Event publishing (user registration, role changes)
 
 **API Endpoints:**
 - `POST /auth/register` - Register new user
@@ -283,6 +305,7 @@ Handles user authentication, JWT token generation, and authorization.
 - `GET /auth/validate` - Validate token
 
 **Database:** PostgreSQL with custom `auth_users` schema  
+**Messaging:** Kafka (publishes user events)  
 **Documentation:** [OnlineStore.AuthService/README.md](./OnlineStore.AuthService/README.md)
 
 ---
@@ -295,6 +318,7 @@ Manages product catalog, inventory, and product information.
 - Category management
 - Inventory tracking
 - Product search and filtering
+- Product image caching via Redis
 - gRPC interface for internal communication
 
 **API Endpoints:**
@@ -305,7 +329,8 @@ Manages product catalog, inventory, and product information.
 - `DELETE /products/{id}` - Delete product
 
 **Database:** PostgreSQL with dedicated product schema  
-**Communication:** REST (external), gRPC (internal services)  
+**Cache:** Redis (product images)  
+**Communication:** GraphQL (external), gRPC (internal services)  
 **Documentation:** [OnlineStore.ProductService/README.md](./OnlineStore.ProductService/README.md)
 
 ---
@@ -340,7 +365,10 @@ Administrative operations and management tasks.
 - User management
 - System monitoring
 - Reporting and analytics
+- Event publishing and consumption for admin operations
 
+**Database:** PostgreSQL with manager/admin schema  
+**Messaging:** Kafka (publishes/subscribes to admin events)  
 **Documentation:** [OnlineStore.ManagerService/README.md](./OnlineStore.ManagerService/README.md)
 
 ---
