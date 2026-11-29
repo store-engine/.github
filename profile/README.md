@@ -6,17 +6,17 @@ A learning project demonstrating a complete microservices-based e-commerce platf
 
 ## 📋 Table of Contents
 
-- [Project Overview](#project-overview)
-- [Architecture](#architecture)
-- [Repository Structure](#repository-structure)
-- [Technology Stack](#technology-stack)
-- [Getting Started](#getting-started)
+- [Project Overview](#-project-overview)
+- [Architecture](#-architecture)
+- [Repository Structure](#-repository-structure)
+- [Technology Stack](#-technology-stack)
+- [Getting Started](#-getting-started)
+  - [Prerequisites](#prerequisites)
   - [Local Development](#local-development)
   - [Kubernetes Deployment](#kubernetes-deployment)
-- [Services](#services)
-- [Prerequisites](#prerequisites)
-- [Contributing](#contributing)
-- [License](#license)
+- [Services](#-services)
+- [Contributing](#-contributing)
+- [License](#-license)
 
 ---
 
@@ -103,7 +103,8 @@ The platform simulates a complete online store with authentication, product mana
 
 | Repository | Purpose | Tech Stack |
 |-----------|---------|-----------|
-| **[OnlineStore.AuthService](./OnlineStore.AuthService)** | User authentication & authorization | .NET 8, PostgreSQL, GraphQL, JWT, Kafka |
+| **[OnlineStore.AuthService](../../OnlineStore.AuthService)** | User authentication & authorization | .NET 8, PostgreSQL, GraphQL, JWT, Kafka |
+| **[OnlineStore.AuthService](https://github.com/store-engine/OnlineStore.AuthService)** | User authentication & authorization | .NET 8, PostgreSQL, GraphQL, JWT, Kafka |
 | **[OnlineStore.ProductService](./OnlineStore.ProductService)** | Product catalog management | .NET 8, PostgreSQL, GraphQL, gRPC, Redis |
 | **[OnlineStore.OrderService](./OnlineStore.OrderService)** | Order processing & management | .NET 8, PostgreSQL, GraphQL, Kafka |
 | **[OnlineStore.ManagerService](./OnlineStore.ManagerService)** | Admin/Management operations | .NET 8, PostgreSQL, GraphQL, Kafka |
