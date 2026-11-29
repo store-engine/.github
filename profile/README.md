@@ -6,17 +6,17 @@ A learning project demonstrating a complete microservices-based e-commerce platf
 
 ## 📋 Table of Contents
 
-- [Project Overview](#-project-overview)
-- [Architecture](#-architecture)
-- [Repository Structure](#-repository-structure)
-- [Technology Stack](#-technology-stack)
-- [Getting Started](#-getting-started)
+- [Project Overview](#project-overview)
+- [Architecture](#architecture)
+- [Repository Structure](#repository-structure)
+- [Technology Stack](#technology-stack)
+- [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
   - [Local Development](#local-development)
   - [Kubernetes Deployment](#kubernetes-deployment)
-- [Services](#-services)
-- [Contributing](#-contributing)
-- [License](#-license)
+- [Services](#services)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
@@ -104,27 +104,26 @@ The platform simulates a complete online store with authentication, product mana
 | Repository | Purpose | Tech Stack |
 |-----------|---------|-----------|
 | **[OnlineStore.AuthService](../../../../OnlineStore.AuthService)** | User authentication & authorization | .NET 8, PostgreSQL, GraphQL, JWT, Kafka |
-| **[OnlineStore.AuthService](https://github.com/store-engine/OnlineStore.AuthService)** | User authentication & authorization | .NET 8, PostgreSQL, GraphQL, JWT, Kafka |
-| **[OnlineStore.ProductService](./OnlineStore.ProductService)** | Product catalog management | .NET 8, PostgreSQL, GraphQL, gRPC, Redis |
-| **[OnlineStore.OrderService](./OnlineStore.OrderService)** | Order processing & management | .NET 8, PostgreSQL, GraphQL, Kafka |
-| **[OnlineStore.ManagerService](./OnlineStore.ManagerService)** | Admin/Management operations | .NET 8, PostgreSQL, GraphQL, Kafka |
-| **[OnlineStore.Gateway](./OnlineStore.Gateway)** | GraphQL Gateway & schema stitching | .NET 8, HotChocolate, Schema Stitching |
+| **[OnlineStore.ProductService](../../../../OnlineStore.ProductService)** | Product catalog management | .NET 8, PostgreSQL, GraphQL, gRPC, Redis |
+| **[OnlineStore.OrderService](../../../../OnlineStore.OrderService)** | Order processing & management | .NET 8, PostgreSQL, GraphQL, Kafka |
+| **[OnlineStore.ManagerService](../../../../OnlineStore.ManagerService)** | Admin/Management operations | .NET 8, PostgreSQL, GraphQL, Kafka |
+| **[OnlineStore.Gateway](../../../../OnlineStore.Gateway)** | GraphQL Gateway & schema stitching | .NET 8, HotChocolate, Schema Stitching |
 
 ### Infrastructure & DevOps
 
 | Repository | Purpose |
 |-----------|---------|
-| **[OnlineStore.Infrastructure](./OnlineStore.Infrastructure)** | Kubernetes manifests, Helm charts, Strimzi Kafka setup |
-| **[OnlineStore.Terraform](./OnlineStore.Terraform)** | Infrastructure as Code for Azure cloud resources |
-| **[OnlineStore.DevOps](./OnlineStore.DevOps)** | CI/CD workflows and deployment scripts |
-| **[OnlineStore.LocalEnvironment](./OnlineStore.LocalEnvironment)** | Docker Compose for local development |
+| **[OnlineStore.Infrastructure](../../../../OnlineStore.Infrastructure)** | Kubernetes manifests, Helm charts, Strimzi Kafka setup |
+| **[OnlineStore.Terraform](../../../../OnlineStore.Terraform)** | Infrastructure as Code for Azure cloud resources |
+| **[OnlineStore.DevOps](../../../../OnlineStore.DevOps)** | CI/CD workflows and deployment scripts |
+| **[OnlineStore.LocalEnvironment](../../../../OnlineStore.LocalEnvironment)** | Docker Compose for local development |
 
 ### Shared Components
 
 | Repository | Purpose |
 |-----------|---------|
-| **[OnlineStore.CommonComponent](./OnlineStore.CommonComponent)** | Shared libraries (gRPC definitions, Kafka utilities, common models) |
-| **[OnlineStore.UI](./OnlineStore.UI)** | Frontend React application |
+| **[OnlineStore.CommonComponent](../../../../OnlineStore.CommonComponent)** | Shared libraries (gRPC definitions, Kafka utilities, common models) |
+| **[OnlineStore.UI](../../../../OnlineStore.UI)** | Frontend React application |
 
 ---
 
@@ -180,7 +179,7 @@ The platform simulates a complete online store with authentication, product mana
 
 #### Option 1: Docker Compose (Recommended for Beginners)
 
-The [OnlineStore.LocalEnvironment](./OnlineStore.LocalEnvironment) provides a complete local setup with all services, databases, and infrastructure:
+The [OnlineStore.LocalEnvironment](../../../../OnlineStore.LocalEnvironment) provides a complete local setup with all services, databases, and infrastructure:
 
 ```bash
 cd OnlineStore.LocalEnvironment
@@ -282,8 +281,8 @@ kubectl create secret docker-registry ghcr-secret \
 
 #### Troubleshooting
 
-- **Strimzi Kafka**: See [OnlineStore.Infrastructure/STRIMZI-SETUP.md](./OnlineStore.Infrastructure/STRIMZI-SETUP.md)
-- **Deployment issues**: Check [OnlineStore.Infrastructure/DEPLOYMENT_INTERNAL_REFERENCE.md](./OnlineStore.Infrastructure/DEPLOYMENT_INTERNAL_REFERENCE.md)
+- **Strimzi Kafka**: See [OnlineStore.Infrastructure/STRIMZI-SETUP.md](../../../../OnlineStore.Infrastructure/STRIMZI-SETUP.md)
+- **Deployment issues**: Check [OnlineStore.Infrastructure/DEPLOYMENT_INTERNAL_REFERENCE.md](../../../../OnlineStore.Infrastructure/DEPLOYMENT_INTERNAL_REFERENCE.md)
 
 ---
 
@@ -307,7 +306,7 @@ Handles user authentication, JWT token generation, and authorization.
 
 **Database:** PostgreSQL with custom `auth_users` schema  
 **Messaging:** Kafka (publishes user events)  
-**Documentation:** [OnlineStore.AuthService/README.md](./OnlineStore.AuthService/README.md)
+**Documentation:** [OnlineStore.AuthService/README.md](../../../../OnlineStore.AuthService/README.md)
 
 ---
 
@@ -332,7 +331,7 @@ Manages product catalog, inventory, and product information.
 **Database:** PostgreSQL with dedicated product schema  
 **Cache:** Redis (product images)  
 **Communication:** GraphQL (external), gRPC (internal services)  
-**Documentation:** [OnlineStore.ProductService/README.md](./OnlineStore.ProductService/README.md)
+**Documentation:** [OnlineStore.ProductService/README.md](../../../../OnlineStore.ProductService/README.md)
 
 ---
 
@@ -354,7 +353,7 @@ Processes and manages customer orders.
 
 **Database:** PostgreSQL with order schema  
 **Messaging:** Kafka (publishes order events)  
-**Documentation:** [OnlineStore.OrderService/README.md](./OnlineStore.OrderService/README.md)
+**Documentation:** [OnlineStore.OrderService/README.md](../../../../OnlineStore.OrderService/README.md)
 
 ---
 
@@ -370,7 +369,7 @@ Administrative operations and management tasks.
 
 **Database:** PostgreSQL with manager/admin schema  
 **Messaging:** Kafka (publishes/subscribes to admin events)  
-**Documentation:** [OnlineStore.ManagerService/README.md](./OnlineStore.ManagerService/README.md)
+**Documentation:** [OnlineStore.ManagerService/README.md](../../../../OnlineStore.ManagerService/README.md)
 
 ---
 
@@ -410,7 +409,7 @@ Single entry point providing a unified GraphQL schema by stitching schemas from 
 }
 ```
 
-**Documentation:** [OnlineStore.Gateway/README.md](./OnlineStore.Gateway/README.md)
+**Documentation:** [OnlineStore.Gateway/README.md](../../../../OnlineStore.Gateway/README.md)
 
 ---
 
@@ -426,7 +425,7 @@ React-based user interface for the online store.
 
 **Technology:** React, Node.js, modern CSS  
 **Deployment:** As containerized Node.js app or static site  
-**Documentation:** [OnlineStore.UI/README.md](./OnlineStore.UI/README.md)
+**Documentation:** [OnlineStore.UI/README.md](../../../../OnlineStore.UI/README.md)
 
 ---
 
@@ -440,14 +439,14 @@ Shared libraries used across services.
 - **Base Abstractions**: Common interfaces and abstract classes
 
 **Package Distribution:** NuGet packages  
-**Documentation:** [OnlineStore.CommonComponent/README.md](./OnlineStore.CommonComponent/README.md)
+**Documentation:** [OnlineStore.CommonComponent/README.md](../../../../OnlineStore.CommonComponent/README.md)
 
 ---
 
 ## 🏭 Infrastructure & Deployment
 
 ### Local Development Environment
-**Repository:** [OnlineStore.LocalEnvironment](./OnlineStore.LocalEnvironment)
+**Repository:** [OnlineStore.LocalEnvironment](../../../../OnlineStore.LocalEnvironment)
 
 Provides complete Docker Compose stack for local development with all required services pre-configured.
 
@@ -457,7 +456,7 @@ docker-compose down # Stop everything
 ```
 
 ### Kubernetes Infrastructure
-**Repository:** [OnlineStore.Infrastructure](./OnlineStore.Infrastructure)
+**Repository:** [OnlineStore.Infrastructure](../../../../OnlineStore.Infrastructure)
 
 Helm charts and Kubernetes manifests for production-grade deployment:
 - **Application Chart**: Helm chart for the entire OnlineStore application
@@ -466,7 +465,7 @@ Helm charts and Kubernetes manifests for production-grade deployment:
 - **Monitoring**: Kafdrop for Kafka visualization
 
 ### Infrastructure as Code
-**Repository:** [OnlineStore.Terraform](./OnlineStore.Terraform)
+**Repository:** [OnlineStore.Terraform](../../../../OnlineStore.Terraform)
 
 Terraform configuration for Azure cloud resources:
 - **AKS Cluster**: Kubernetes cluster provisioning
@@ -481,10 +480,10 @@ Terraform configuration for Azure cloud resources:
 - `terraform.tfvars` - Environment-specific values
 - `k8s-manifests/` - Kubernetes resource templates
 
-**Documentation:** [OnlineStore.Terraform/README.md](./OnlineStore.Terraform/README.md)
+**Documentation:** [OnlineStore.Terraform/README.md](../../../../OnlineStore.Terraform/README.md)
 
 ### CI/CD Pipelines
-**Repository:** [OnlineStore.DevOps](./OnlineStore.DevOps)
+**Repository:** [OnlineStore.DevOps](../../../../OnlineStore.DevOps)
 
 GitHub Actions workflows for:
 - **Build & Test**: Compile services, run unit/integration tests
@@ -544,13 +543,13 @@ Each repository contains detailed documentation:
 
 | Repository | Key Documents |
 |-----------|---|
-| **Auth Service** | [README.md](./OnlineStore.AuthService/README.md), [AGENTS.md](./OnlineStore.AuthService/AGENTS.md) |
-| **Product Service** | [README.md](./OnlineStore.ProductService/README.md), [AGENTS.md](./OnlineStore.ProductService/AGENTS.md) |
-| **Order Service** | [README.md](./OnlineStore.OrderService/README.md), [AGENTS.md](./OnlineStore.OrderService/AGENTS.md) |
-| **Gateway** | [README.md](./OnlineStore.Gateway/README.md), [AGENTS.md](./OnlineStore.Gateway/AGENTS.md) |
-| **Infrastructure** | [README.md](./OnlineStore.Infrastructure/README.md), [STRIMZI-SETUP.md](./OnlineStore.Infrastructure/STRIMZI-SETUP.md), [DEPLOYMENT_INTERNAL_REFERENCE.md](./OnlineStore.Infrastructure/DEPLOYMENT_INTERNAL_REFERENCE.md) |
-| **Terraform** | [README.md](./OnlineStore.Terraform/README.md), [ARCHITECTURE.md](./OnlineStore.Terraform/ARCHITECTURE.md), [DEPLOYMENT_SUMMARY.md](./OnlineStore.Terraform/DEPLOYMENT_SUMMARY.md) |
-| **Local Environment** | [README.md](./OnlineStore.LocalEnvironment/README.md) |
+| **Auth Service** | [README.md](../../../../OnlineStore.AuthService/README.md), [AGENTS.md](../../../../OnlineStore.AuthService/AGENTS.md) |
+| **Product Service** | [README.md](../../../../OnlineStore.ProductService/README.md), [AGENTS.md](../../../../OnlineStore.ProductService/AGENTS.md) |
+| **Order Service** | [README.md](../../../../OnlineStore.OrderService/README.md), [AGENTS.md](../../../../OnlineStore.OrderService/AGENTS.md) |
+| **Gateway** | [README.md](../../../../OnlineStore.Gateway/README.md), [AGENTS.md](../../../../OnlineStore.Gateway/AGENTS.md) |
+| **Infrastructure** | [README.md](../../../../OnlineStore.Infrastructure/README.md), [STRIMZI-SETUP.md](../../../../OnlineStore.Infrastructure/STRIMZI-SETUP.md), [DEPLOYMENT_INTERNAL_REFERENCE.md](../../../../OnlineStore.Infrastructure/DEPLOYMENT_INTERNAL_REFERENCE.md) |
+| **Terraform** | [README.md](../../../../OnlineStore.Terraform/README.md), [ARCHITECTURE.md](../../../../OnlineStore.Terraform/ARCHITECTURE.md), [DEPLOYMENT_SUMMARY.md](../../../../OnlineStore.Terraform/DEPLOYMENT_SUMMARY.md) |
+| **Local Environment** | [README.md](../../../../OnlineStore.LocalEnvironment/README.md) |
 
 ---
 
@@ -615,8 +614,8 @@ This project is provided as-is for learning purposes. See individual repository 
 **Common Issues:**
 - **Port conflicts**: Ensure required ports (3000, 5000, 5001-5005, 9000) are available
 - **Database connection**: Verify PostgreSQL is running and accessible
-- **Kafka issues**: See [STRIMZI-SETUP.md](./OnlineStore.Infrastructure/STRIMZI-SETUP.md)
-- **Kubernetes errors**: Check [DEPLOYMENT_INTERNAL_REFERENCE.md](./OnlineStore.Infrastructure/DEPLOYMENT_INTERNAL_REFERENCE.md)
+- **Kafka issues**: See [STRIMZI-SETUP.md](../../../../OnlineStore.Infrastructure/STRIMZI-SETUP.md)
+- **Kubernetes errors**: Check [DEPLOYMENT_INTERNAL_REFERENCE.md](../../../../OnlineStore.Infrastructure/DEPLOYMENT_INTERNAL_REFERENCE.md)
 
 ---
 
