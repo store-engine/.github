@@ -6,17 +6,17 @@ A learning project demonstrating a complete microservices-based e-commerce platf
 
 ## 📋 Table of Contents
 
-- [Project Overview](#project-overview)
-- [Architecture](#architecture)
-- [Repository Structure](#repository-structure)
-- [Technology Stack](#technology-stack)
-- [Getting Started](#getting-started)
+- [Project Overview](#-project-overview)
+- [Architecture](#-architecture)
+- [Repository Structure](#-repository-structure)
+- [Technology Stack](#-technology-stack)
+- [Getting Started](#-getting-started)
   - [Prerequisites](#prerequisites)
   - [Local Development](#local-development)
   - [Kubernetes Deployment](#kubernetes-deployment)
-- [Services](#services)
-- [Contributing](#contributing)
-- [License](#license)
+- [Services](#-services)
+- [Contributing](#-contributing)
+- [License](#-license)
 
 ---
 
