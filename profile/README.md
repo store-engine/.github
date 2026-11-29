@@ -103,7 +103,7 @@ The platform simulates a complete online store with authentication, product mana
 
 | Repository | Purpose | Tech Stack |
 |-----------|---------|-----------|
-| **[OnlineStore.AuthService](../../OnlineStore.AuthService)** | User authentication & authorization | .NET 8, PostgreSQL, GraphQL, JWT, Kafka |
+| **[OnlineStore.AuthService](../../../../OnlineStore.AuthService)** | User authentication & authorization | .NET 8, PostgreSQL, GraphQL, JWT, Kafka |
 | **[OnlineStore.AuthService](https://github.com/store-engine/OnlineStore.AuthService)** | User authentication & authorization | .NET 8, PostgreSQL, GraphQL, JWT, Kafka |
 | **[OnlineStore.ProductService](./OnlineStore.ProductService)** | Product catalog management | .NET 8, PostgreSQL, GraphQL, gRPC, Redis |
 | **[OnlineStore.OrderService](./OnlineStore.OrderService)** | Order processing & management | .NET 8, PostgreSQL, GraphQL, Kafka |
