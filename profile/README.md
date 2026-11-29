@@ -281,8 +281,8 @@ kubectl create secret docker-registry ghcr-secret \
 
 #### Troubleshooting
 
-- **Strimzi Kafka**: See [OnlineStore.Infrastructure/STRIMZI-SETUP.md](../../../../OnlineStore.Infrastructure/STRIMZI-SETUP.md)
-- **Deployment issues**: Check [OnlineStore.Infrastructure/DEPLOYMENT_INTERNAL_REFERENCE.md](../../../../OnlineStore.Infrastructure/DEPLOYMENT_INTERNAL_REFERENCE.md)
+- **Strimzi Kafka**: See [OnlineStore.Infrastructure/STRIMZI-SETUP.md](../../../../OnlineStore.Infrastructure/blob/main/STRIMZI-SETUP.md)
+- **Deployment issues**: Check [OnlineStore.Infrastructure/DEPLOYMENT_INTERNAL_REFERENCE.md](../../../../OnlineStore.Infrastructure/blob/main/DEPLOYMENT_INTERNAL_REFERENCE.md)
 
 ---
 
@@ -306,7 +306,7 @@ Handles user authentication, JWT token generation, and authorization.
 
 **Database:** PostgreSQL with custom `auth_users` schema  
 **Messaging:** Kafka (publishes user events)  
-**Documentation:** [OnlineStore.AuthService/README.md](../../../../OnlineStore.AuthService/README.md)
+**Documentation:** [OnlineStore.AuthService/README.md](../../../../OnlineStore.AuthService/blob/main/README.md)
 
 ---
 
@@ -331,7 +331,7 @@ Manages product catalog, inventory, and product information.
 **Database:** PostgreSQL with dedicated product schema  
 **Cache:** Redis (product images)  
 **Communication:** GraphQL (external), gRPC (internal services)  
-**Documentation:** [OnlineStore.ProductService/README.md](../../../../OnlineStore.ProductService/README.md)
+**Documentation:** [OnlineStore.ProductService/README.md](../../../../OnlineStore.ProductService/blob/main/README.md)
 
 ---
 
@@ -353,7 +353,7 @@ Processes and manages customer orders.
 
 **Database:** PostgreSQL with order schema  
 **Messaging:** Kafka (publishes order events)  
-**Documentation:** [OnlineStore.OrderService/README.md](../../../../OnlineStore.OrderService/README.md)
+**Documentation:** [OnlineStore.OrderService/README.md](../../../../OnlineStore.OrderService/blob/main/README.md)
 
 ---
 
@@ -369,7 +369,7 @@ Administrative operations and management tasks.
 
 **Database:** PostgreSQL with manager/admin schema  
 **Messaging:** Kafka (publishes/subscribes to admin events)  
-**Documentation:** [OnlineStore.ManagerService/README.md](../../../../OnlineStore.ManagerService/README.md)
+**Documentation:** [OnlineStore.ManagerService/README.md](../../../../OnlineStore.ManagerService/blob/main/README.md)
 
 ---
 
@@ -409,7 +409,7 @@ Single entry point providing a unified GraphQL schema by stitching schemas from 
 }
 ```
 
-**Documentation:** [OnlineStore.Gateway/README.md](../../../../OnlineStore.Gateway/README.md)
+**Documentation:** [OnlineStore.Gateway/README.md](../../../../OnlineStore.Gateway/blob/main/README.md)
 
 ---
 
@@ -425,7 +425,7 @@ React-based user interface for the online store.
 
 **Technology:** React, Node.js, modern CSS  
 **Deployment:** As containerized Node.js app or static site  
-**Documentation:** [OnlineStore.UI/README.md](../../../../OnlineStore.UI/README.md)
+**Documentation:** [OnlineStore.UI/README.md](../../../../OnlineStore.UI/blob/main/README.md)
 
 ---
 
@@ -439,7 +439,7 @@ Shared libraries used across services.
 - **Base Abstractions**: Common interfaces and abstract classes
 
 **Package Distribution:** NuGet packages  
-**Documentation:** [OnlineStore.CommonComponent/README.md](../../../../OnlineStore.CommonComponent/README.md)
+**Documentation:** [OnlineStore.CommonComponent/README.md](../../../../OnlineStore.CommonComponent/blob/main/README.md)
 
 ---
 
@@ -480,7 +480,7 @@ Terraform configuration for Azure cloud resources:
 - `terraform.tfvars` - Environment-specific values
 - `k8s-manifests/` - Kubernetes resource templates
 
-**Documentation:** [OnlineStore.Terraform/README.md](../../../../OnlineStore.Terraform/README.md)
+**Documentation:** [OnlineStore.Terraform/README.md](../../../../OnlineStore.Terraform/blob/main/README.md)
 
 ### CI/CD Pipelines
 **Repository:** [OnlineStore.DevOps](../../../../OnlineStore.DevOps)
@@ -543,13 +543,13 @@ Each repository contains detailed documentation:
 
 | Repository | Key Documents |
 |-----------|---|
-| **Auth Service** | [README.md](../../../../OnlineStore.AuthService/README.md), [AGENTS.md](../../../../OnlineStore.AuthService/AGENTS.md) |
-| **Product Service** | [README.md](../../../../OnlineStore.ProductService/README.md), [AGENTS.md](../../../../OnlineStore.ProductService/AGENTS.md) |
-| **Order Service** | [README.md](../../../../OnlineStore.OrderService/README.md), [AGENTS.md](../../../../OnlineStore.OrderService/AGENTS.md) |
-| **Gateway** | [README.md](../../../../OnlineStore.Gateway/README.md), [AGENTS.md](../../../../OnlineStore.Gateway/AGENTS.md) |
-| **Infrastructure** | [README.md](../../../../OnlineStore.Infrastructure/README.md), [STRIMZI-SETUP.md](../../../../OnlineStore.Infrastructure/STRIMZI-SETUP.md), [DEPLOYMENT_INTERNAL_REFERENCE.md](../../../../OnlineStore.Infrastructure/DEPLOYMENT_INTERNAL_REFERENCE.md) |
-| **Terraform** | [README.md](../../../../OnlineStore.Terraform/README.md), [ARCHITECTURE.md](../../../../OnlineStore.Terraform/ARCHITECTURE.md), [DEPLOYMENT_SUMMARY.md](../../../../OnlineStore.Terraform/DEPLOYMENT_SUMMARY.md) |
-| **Local Environment** | [README.md](../../../../OnlineStore.LocalEnvironment/README.md) |
+| **Auth Service** | [README.md](../../../../OnlineStore.AuthService/blob/main/README.md), [AGENTS.md](../../../../OnlineStore.AuthService/blob/main/AGENTS.md) |
+| **Product Service** | [README.md](../../../../OnlineStore.ProductService/blob/main/README.md), [AGENTS.md](../../../../OnlineStore.ProductService/blob/main/AGENTS.md) |
+| **Order Service** | [README.md](../../../../OnlineStore.OrderService/blob/main/README.md), [AGENTS.md](../../../../OnlineStore.OrderService/blob/main/AGENTS.md) |
+| **Gateway** | [README.md](../../../../OnlineStore.Gateway/blob/main/README.md), [AGENTS.md](../../../../OnlineStore.Gateway/blob/main/AGENTS.md) |
+| **Infrastructure** | [README.md](../../../../OnlineStore.Infrastructure/blob/main/README.md), [STRIMZI-SETUP.md](../../../../OnlineStore.Infrastructure/blob/main/STRIMZI-SETUP.md), [DEPLOYMENT_INTERNAL_REFERENCE.md](../../../../OnlineStore.Infrastructure/blob/main/DEPLOYMENT_INTERNAL_REFERENCE.md) |
+| **Terraform** | [README.md](../../../../OnlineStore.Terraform/blob/main/README.md), [ARCHITECTURE.md](../../../../OnlineStore.Terraform/blob/main/ARCHITECTURE.md), [DEPLOYMENT_SUMMARY.md](../../../../OnlineStore.Terraform/blob/main/DEPLOYMENT_SUMMARY.md) |
+| **Local Environment** | [README.md](../../../../OnlineStore.LocalEnvironment/blob/main/README.md) |
 
 ---
 
@@ -614,8 +614,8 @@ This project is provided as-is for learning purposes. See individual repository 
 **Common Issues:**
 - **Port conflicts**: Ensure required ports (3000, 5000, 5001-5005, 9000) are available
 - **Database connection**: Verify PostgreSQL is running and accessible
-- **Kafka issues**: See [STRIMZI-SETUP.md](../../../../OnlineStore.Infrastructure/STRIMZI-SETUP.md)
-- **Kubernetes errors**: Check [DEPLOYMENT_INTERNAL_REFERENCE.md](../../../../OnlineStore.Infrastructure/DEPLOYMENT_INTERNAL_REFERENCE.md)
+- **Kafka issues**: See [STRIMZI-SETUP.md](../../../../OnlineStore.Infrastructure/blob/main/STRIMZI-SETUP.md)
+- **Kubernetes errors**: Check [DEPLOYMENT_INTERNAL_REFERENCE.md](../../../../OnlineStore.Infrastructure/blob/main/DEPLOYMENT_INTERNAL_REFERENCE.md)
 
 ---
 
