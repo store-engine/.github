@@ -7,9 +7,9 @@ A learning project demonstrating a complete microservices-based e-commerce platf
 ## 📋 Table of Contents
 
 - [Project Overview](#-project-overview)
-- [Architecture](#-architecture)
+- [Architecture](#architecture)
 - [Repository Structure](#-repository-structure)
-- [Technology Stack](#-technology-stack)
+- [Technology Stack](#technology-stack)
 - [Getting Started](#-getting-started)
   - [Prerequisites](#prerequisites)
   - [Local Development](#local-development)
@@ -33,7 +33,7 @@ The platform simulates a complete online store with authentication, product mana
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌──────────────────────────────────────────────────┐
@@ -127,7 +127,7 @@ The platform simulates a complete online store with authentication, product mana
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Backend
 - **Runtime**: .NET 8
